@@ -18,6 +18,6 @@ Before displaying the input field for the player name, the code calls the functi
 ### Location
 `G@>623C`
 ### Description
-When moving from the player name input field to the player class and color fields, the set of accepted keys is changed from `BACK`+`REDO`+alphanumeric to `PROC'D`+`REDO`+numeric.  The intention was probably just to change from alphanumeric input to numeric, and leave the function keys as they were.  The sudden ability to press `PROC'D` here usually just takes you back a little bit, however if you go all the way to the "point of no return", then press `BACK`, and in the new round of character creation press `PROC'D` after entering the first player's name, you go straight to dungeon digging leaving the party in a partly uninitialized state.
+When moving from the player name input field to the player class and color fields, the set of accepted keys is changed from `BACK`+`REDO`+alphanumeric to `PROC'D`+`REDO`+numeric.  The intention was probably just to change from alphanumeric input to numeric, and leave the function keys as they were.  The sudden ability to press `PROC'D` here usually just takes you back a little bit, however if you go all the way to the "point of no return", then press `REDO`, and in the new round of character creation press `PROC'D` after entering the first player's name, you go straight to dungeon digging leaving the party in a partly uninitialized state.
 ### Screenshot
 ![glitch3](https://user-images.githubusercontent.com/411296/229277597-21f9f5fa-5be1-4658-9e49-34d3c9738f2d.png)
