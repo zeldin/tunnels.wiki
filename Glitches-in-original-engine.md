@@ -16,7 +16,7 @@ Before displaying the input field for the player name, the code calls the functi
 
 ## Inappropriate enabling of PROC'D during character creation
 ### Location
-`G@>623C`
+`G@>623F`
 ### Description
 When moving from the player name input field to the player class and color fields, the set of accepted keys is changed from `BACK`+`REDO`+alphanumeric to `PROC'D`+`REDO`+numeric.  The intention was probably just to change from alphanumeric input to numeric, and leave the function keys as they were.  The sudden ability to press `PROC'D` here usually just takes you back a little bit, however if you go all the way to the "point of no return", then press `REDO`, and in the new round of character creation press `PROC'D` after entering the first player's name, you go straight to dungeon digging leaving the party in a partly uninitialized state.
 ### Screenshot
