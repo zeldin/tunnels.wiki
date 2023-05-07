@@ -28,5 +28,4 @@ When moving from the player name input field to the player class and color field
 ### Description
 If the database only contains one player class, as is the case in PENNIES, the class selection input is skipped and the class number automatically set to 1.  However, the code that sets the class to 1 only sets 8 bits, ignoring the fact that the number is used as a 16-bit number when fetching the class specific player graphics from the database.  If the numeric input field would have been used it would have cleared the high order byte yielding a 16-bit result.  But since this was skipped the high order byte contains whatever was there before.  In the case of the first character created, this happens to be the selected difficulty, minus 1.  So unless you select difficulty 1 ("EASIEST"), the byte will not be zero and you will get garbage graphics for the incorrect memory location.
 ### Screenshot
-![glitch4](https://user-images.githubusercontent.com/411296/236682449-d865a5e4-f870-4585-925a-333620202e4a.png)
-
+![glitch4](https://user-images.githubusercontent.com/411296/236682528-0c5dc2a2-d96d-44b0-ba39-e9b7e766466d.png)
