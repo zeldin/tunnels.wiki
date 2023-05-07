@@ -21,3 +21,12 @@ Before displaying the input field for the player name, the code calls the functi
 When moving from the player name input field to the player class and color fields, the set of accepted keys is changed from `BACK`+`REDO`+alphanumeric to `PROC'D`+`REDO`+numeric.  The intention was probably just to change from alphanumeric input to numeric, and leave the function keys as they were.  The sudden ability to press `PROC'D` here usually just takes you back a little bit, however if you go all the way to the "point of no return", then press `REDO`, and in the new round of character creation press `PROC'D` after entering the first player's name, you go straight to dungeon digging leaving the party in a partly uninitialized state.
 ### Screenshot
 ![glitch3](https://user-images.githubusercontent.com/411296/229277597-21f9f5fa-5be1-4658-9e49-34d3c9738f2d.png)
+
+## Incorrect player graphics when only one class available
+### Location
+`G@>623C`
+### Description
+If the database only contains one player class, as is the case in PENNIES, the class selection input is skipped and the class number automatically set to 1.  However, the code that sets the class to 1 only sets 8 bits, ignoring the fact that the number is used as a 16-bit number when fetching the class specific player graphics from the database.  If the numeric input field would have been used it would have cleared the high order byte yielding a 16-bit result.  But since this was skipped the high order byte contains whatever was there before.  In the case of the first character created, this happens to be the selected difficulty, minus 1.  So unless you select difficulty 1 ("EASIEST"), the byte will not be zero and you will get garbage graphics for the incorrect memory location.
+### Screenshot
+![glitch4](https://user-images.githubusercontent.com/411296/236682449-d865a5e4-f870-4585-925a-333620202e4a.png)
+
