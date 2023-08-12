@@ -47,3 +47,11 @@ Up to thee items can be left in each (normal) room.  These are stored in an arra
 Normally, you will not notice this since it happens to work as long as the items are sorted according to category in the three byte array, which they are initially after stocking the dungeon.  However, when you drop items they are put in the first free element in the array, without considering the need for sorting.  Thus, if you go to an empty room and use the trade function to drop first a dagger, and then an untested magical item, these two items will be stored in reverse order in the array according to category.  If you leave the room and then head back, the code will attempt to first present you with a magical item (because it knows one is present in the room), but mistakenly pick the array element containing the dagger instead.  Due to how the code is written, it will also fail to remove the "weapon" category bits, giving an item id of `>A1` (dagger is `>01`).  After applying ABS to this, you end up with magical item #95 which is way outside the valid range.
 ### Screenshot
 ![glitch6](https://github.com/zeldin/tunnels/assets/411296/0f18e67f-5640-4416-b092-e81c66419c55)
+
+## No shield turns into top tier armour in trade
+### Location
+`G@>7015`
+### Description
+The trading code for armour and shields is partly shared, with the code for shields ORing 8 to the shield id and then joining the armour branch (armour ids are 1-8 and shield ids are 9-14).  However, it does this without checking if the id is 0.  So if you select shield trading for a character which has no shield, you will get 0 OR 8 = 8, which is the id for the top tier armour.  This would be a cool cheat, except for the fact that the QUEST database contains only 6 armour types, not 8, so you will just get an armour with a blank name and protection 0.
+### Screenshot
+![glitch7](https://github.com/zeldin/tunnels/assets/411296/c844183b-eba6-439b-8662-1455171a0639)
