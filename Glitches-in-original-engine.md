@@ -55,3 +55,11 @@ Normally, you will not notice this since it happens to work as long as the items
 The trading code for armour and shields is partly shared, with the code for shields ORing 8 to the shield id and then joining the armour branch (armour ids are 1-8 and shield ids are 9-14).  However, it does this without checking if the id is 0.  So if you select shield trading for a character which has no shield, you will get 0 OR 8 = 8, which is the id for the top tier armour.  This would be a cool cheat, except for the fact that the QUEST database contains only 6 armour types, not 8, so you will just get an armour with a blank name and protection 0.
 ### Screenshot
 ![glitch7](https://github.com/zeldin/tunnels/assets/411296/c844183b-eba6-439b-8662-1455171a0639)
+
+## Incorrect prompt when buying healing at the general store
+### Location
+`G@>6D65`
+### Description
+When buying healing at the general store and being asked for whom it should be bought, there is a prompt at the bottom to press `BACK` when finished (actually it asks you to "ppress" it, because the earlier, slightly longer, prompt is not erased first) even though the `BACK` key does not do anything here.  This is because the "BUY FOR?" prompt always included the "press `BACK`" prompt at the bottom, even though it is inappropriate in this particular case.
+### Screenshot
+![glitch8](https://github.com/zeldin/tunnels/assets/411296/90c6daf3-7636-47c9-9b2a-42826b46afcf)
