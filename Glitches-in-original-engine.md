@@ -60,6 +60,6 @@ The trading code for armour and shields is partly shared, with the code for shie
 ### Location
 `G@>6D65`
 ### Description
-When buying healing at the general store and being asked for whom it should be bought, there is a prompt at the bottom to press `BACK` when finished (actually it asks you to "ppress" it, because the earlier, slightly longer, prompt is not erased first) even though the `BACK` key does not do anything here.  This is because the "BUY FOR?" prompt always included the "press `BACK`" prompt at the bottom, even though it is inappropriate in this particular case.
+When buying healing at the general store and being asked for whom it should be bought, there is a prompt at the bottom to press `BACK` when finished (actually it asks you to "ppress" it, because the earlier, slightly longer, prompt is not erased first) even though the `BACK` key does not do anything here.  This is because the "BUY FOR?" prompt always includes the "press `BACK`" prompt at the bottom, even though it is inappropriate in this particular case.
 ### Screenshot
 ![glitch8](https://github.com/zeldin/tunnels/assets/411296/90c6daf3-7636-47c9-9b2a-42826b46afcf)
